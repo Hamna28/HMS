@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital Management System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark hms-combined-header sticky-top">
+    <div class="container-fluid container d-block text-center py-3">
+        <a class="navbar-brand d-block mx-auto fw-bold mb-1" href="#" style="font-size: 2.5rem;">
+            🏥 H M S: Hospital Management System
+        </a>
+        <p class="lead text-white-50 mb-0">Simple and efficient management for your patient and doctor records.</p>
+    </div>
+</nav>
+
+
+<div class="container my-5">
+
+    <div class="card shadow mb-5 border-0">
+        <div class="card-header bg-primary-blue text-white">
+            <h3 id="patients" class="my-1">👤 Add Patient</h3>
+        </div>
+        <div class="card-body">
+            <form id="patientForm" class="row g-3">
+                <div class="col-md-4">
+                    <input class="form-control" id="pName" placeholder="Patient Name" required>
+                </div>
+                <div class="col-md-3">
+                    <input type="number" class="form-control" id="pAge" placeholder="Age" min="0" required>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" id="pGender" required>
+                        <option value="" disabled selected>Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button class="btn btn-primary-custom" type="submit">Add Patient</button>
+                </div>
+            </form>
+
+            <h4 class="mt-4 mb-2">Patient Records</h4>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover table-bordered">
+                    <thead class="table-header-blue">
+                        <tr><th>Name</th><th>Age</th><th>Gender</th></tr>
+                    </thead>
+                    <tbody id="patientTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="card shadow mb-5 border-0">
+        <div class="card-header bg-primary-blue text-white">
+            <h3 id="doctors" class="my-1">🩺 Add Doctor</h3>
+        </div>
+        <div class="card-body">
+            <form id="doctorForm" class="row g-3">
+                <div class="col-md-5">
+                    <input class="form-control" id="dName" placeholder="Doctor Name" required>
+                </div>
+                <div class="col-md-5">
+                    <input class="form-control" id="dSpec" placeholder="Specialization" required>
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button class="btn btn-primary-custom" type="submit">Add Doctor</button>
+                </div>
+            </form>
+
+            <h4 class="mt-4 mb-2">Doctor Records</h4>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover table-bordered">
+                    <thead class="table-header-blue">
+                        <tr><th>Name</th><th>Specialization</th></tr>
+                    </thead>
+                    <tbody id="doctorTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="card shadow mb-5 border-0">
+        <div class="card-header bg-primary-blue text-white">
+            <h3 id="visits" class="my-1">🗓️ Add Visit Record</h3>
+        </div>
+        <div class="card-body">
+            <form id="visitForm" class="row g-3">
+                <div class="col-md-3">
+                    <select class="form-select" id="vPatient" required>
+                        <option value="" disabled selected>Select Patient</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" id="vDoctor" required>
+                        <option value="" disabled selected>Select Doctor</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <input class="form-control" id="vDate" type="date" required>
+                </div>
+                <div class="col-md-2">
+                    <input class="form-control" id="vDesc" placeholder="Description" required>
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button class="btn btn-primary-custom" type="submit">Record Visit</button>
+                </div>
+            </form>
+
+            <h4 class="mt-4 mb-2">Visit History</h4>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover table-bordered">
+                    <thead class="table-header-blue">
+                        <tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Description</th></tr>
+                    </thead>
+                    <tbody id="visitTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="text-center pb-5">
+        <button class="btn btn-success btn-lg shadow" onclick="exportCSV()">Download All Records as CSV</button>
+    </div>
+</div>
+
+<footer class="bg-dark text-white text-center py-3">
+    <p class="mb-0">Hospital Management System &copy; 2023 | Simple Class Project</p>
+</footer>
+
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

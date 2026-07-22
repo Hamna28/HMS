@@ -1,0 +1,51 @@
+
+body {
+    background-color: #e8f0fe; 
+    font-family: Arial, sans-serif;
+}
+
+.hms-combined-header {
+    background-color: #003366; 
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    min-height: 100px;
+}
+
+.card {
+    border-radius: 10px;
+}
+
+.bg-primary-blue { 
+    background-color: #007bff; 
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+h3 {
+    margin-top: 0;
+    color: white; 
+}
+
+h4 {
+    color: #0056b3; 
+    border-bottom: 2px solid #007bff; 
+    padding-bottom: 5px;
+}
+
+.btn-primary-custom {
+    background-color: #007bff; 
+    border-color: #007bff;
+    font-weight: bold;
+}
+.btn-primary-custom:hover {
+    background-color: #0056b3; 
+    border-color: #0056b3;
+}
+
+.table-header-blue {
+    background-color: #004085; 
+    color: white;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: #e8f0fe; 
+}
